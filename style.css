@@ -571,7 +571,8 @@ h1 {
 
 .pixel.color-muted {
   background-color: #e7e6ed;
-  color: #aaa7b8;
+  color: #625a86 !important;
+  opacity: 1;
 }
 
 .pixel.correct-flash {
@@ -1069,8 +1070,6 @@ h2 {
     display: none;
   }
 
-  /* Stack tablet tools to prevent label overlap */
-
   .tool-buttons {
     margin: 0;
     padding: 0;
@@ -1106,7 +1105,7 @@ h2 {
 }
 
 /* ========================================
-   NARROW TABLETS: PALETTE SPACING FIX
+   NARROW TABLETS
 ======================================== */
 
 @media (max-width: 760px) and (min-width: 701px) {

@@ -7,7 +7,7 @@ Choose a picture, select the matching palette color, and fill in numbered pixels
 ## Features
 
 - Responsive, pastel-themed three-panel layout
-- Eight original pixel-art pictures
+- Original pixel-art pictures
 - Color-by-number gameplay with numbered pixels
 - Progress counter to track coloring progress
 - Fill all remaining pixels for a selected color
