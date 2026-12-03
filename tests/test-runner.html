@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Pixel Colors — Automated Tests</title>
+    
+    <link rel="icon" type="image/webp" href="../images/palette.webp">
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 48px 20px;
+
+            display: flex;
+            justify-content: center;
+
+            color: #37328b;
+            background: #f0efff;
+
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+
+            width: min(100%, 720px);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 28px;
+            font-size: clamp(24px, 5vw, 34px);
+        }
+
+        #test-summary {
+            margin: 0 0 20px;
+            padding: 16px;
+
+            border-radius: 12px;
+            background: white;
+
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        #test-results {
+            margin: 0;
+            padding: 20px 28px;
+
+            border-radius: 12px;
+            background: white;
+
+            list-style: none;
+            text-align: center;
+        }
+
+        #test-results li {
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+        #test-results li:first-child {
+            margin-top: 0;
+        }
+
+        #test-results li:last-child {
+            margin-bottom: 0;
+        }
+
+        .pass {
+            color: #237348;
+        }
+
+        .fail {
+            color: #c03955;
+        }
+
+        /*
+         * Keep the full game viewport for pointer-based tests.
+         * Transparency hides the game without shrinking its layout.
+         */
+        #game-frame {
+            position: fixed;
+            inset: 0;
+
+            width: 100vw;
+            height: 100vh;
+
+            border: 0;
+            opacity: 0;
+            z-index: 0;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 32px 16px;
+            }
+
+            #test-results {
+                padding: 18px 12px;
+            }
+        }
+    </style>
+
+    <script src="test-runner.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <h1>Pixel Colors — Automated Tests</h1>
+
+        <p id="test-summary" aria-live="polite">
+            Preparing tests...
+        </p>
+
+        <ol id="test-results"></ol>
+    </main>
+
+    <iframe id="game-frame" title="Pixel Colors game under test" aria-hidden="true" tabindex="-1">
+    </iframe>
+</body>
+
+</html>
