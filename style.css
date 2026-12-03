@@ -164,7 +164,7 @@ button:focus-visible {
   font-size: 26px;
 }
 
-.brand p {
+.brand h2 {
   margin: 3px 0 0;
 
   color: #625a9e;
@@ -1155,7 +1155,7 @@ h2 {
     font-size: 25px;
   }
 
-  .brand p {
+  .brand h2 {
     font-size: 15px;
   }
 
@@ -1389,7 +1389,7 @@ h2 {
     font-size: 22px;
   }
 
-  .brand p {
+  .brand h2 {
     font-size: 13px;
   }
 
