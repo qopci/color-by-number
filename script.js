@@ -848,6 +848,7 @@ function renderGrid() {
 
         pixel.type = "button";
         pixel.className = "pixel";
+        pixel.tabIndex = -1;
         pixel.dataset.index = index;
 
         updatePixelButton(index, pixel);

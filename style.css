@@ -12,7 +12,7 @@
   --ink: #37328b;
   --muted: #625a9e;
 
-  --panel: rgba(255, 255, 255, 0.88);
+  --panel: #ffffff;
   --line: #dedcff;
   --soft: #f0efff;
 
@@ -54,12 +54,13 @@ body {
     100% 100%,
     400% 400%;
 
-  animation: pastel-rgb-shift 30s ease-in-out infinite;
+  animation: none;
 }
 
 button {
   font: inherit;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 button:disabled {
@@ -118,7 +119,7 @@ button:focus-visible {
   min-width: 0;
   overflow: hidden;
 
-  background: var(--panel);
+  background: #fff;
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 17px;
   box-shadow: var(--shadow);
@@ -558,11 +559,15 @@ h1 {
   line-height: 1;
 
   transition: background-color 0.08s;
+
+  -webkit-tap-highlight-color: transparent;
 }
 
-.pixel:hover {
-  z-index: 1;
-  box-shadow: inset 0 0 0 2px #8d7bec;
+@media (hover: hover) and (pointer: fine) {
+  .pixel:hover {
+    z-index: 1;
+    box-shadow: inset 0 0 0 2px #8d7bec;
+  }
 }
 
 .pixel.colored {
