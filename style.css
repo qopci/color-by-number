@@ -1,18 +1,21 @@
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 :root {
-  --lavender: #ffedf7;
+  --lavender: #c8c5f3;
   --lavender-deep: #8b7bea;
   --purple: #5c50c8;
   --purple-dark: #4034aa;
   --ink: #37328b;
-  --muted: #7772c5;
+  --muted: #625a9e;
+
   --panel: rgba(255, 255, 255, 0.88);
   --line: #dedcff;
   --soft: #f0efff;
+
   --pink: #f6b7cf;
   --shadow: 0 14px 38px rgba(76, 65, 164, 0.09);
 }
@@ -24,44 +27,34 @@ html {
 }
 
 body {
-  margin: 0;
+  min-width: 320px;
   min-height: 100vh;
+  margin: 0;
+
   color: var(--ink);
   font-family: "Nunito", system-ui, sans-serif;
-  background: linear-gradient(
-    120deg,
-    #809bce,
-    #95b8d1,
-    #b8e0d4,
-    #d6eadf,
-    #eac4d5,
-    #f5e2ea,
-    #809bce
-  );
-  background-size: 400% 400%;
+
+  background:
+    radial-gradient(ellipse at 8% 8%,
+      rgba(255, 255, 255, 0.42),
+      transparent 32%),
+    radial-gradient(ellipse at 90% 90%,
+      rgba(255, 255, 255, 0.35),
+      transparent 30%),
+    linear-gradient(120deg,
+      #c8c5f3,
+      #f4c5dc,
+      #c4e6f7,
+      #c9f0df,
+      #d9cafa,
+      #c8c5f3);
+
+  background-size:
+    100% 100%,
+    100% 100%,
+    400% 400%;
+
   animation: pastel-rgb-shift 30s ease-in-out infinite;
-}
-
-@keyframes pastel-rgb-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  25% {
-    background-position: 100% 50%;
-  }
-
-  50% {
-    background-position: 100% 100%;
-  }
-
-  75% {
-    background-position: 0% 100%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
 }
 
 button {
@@ -69,31 +62,66 @@ button {
   cursor: pointer;
 }
 
-button:focus-visible,
-.pixel:focus-visible {
-  outline: 3px solid #f18db5;
-  outline-offset: 2px;
+button:disabled {
+  cursor: default;
 }
 
-/* Main layout */
+button:focus-visible {
+  outline: 3px solid #f18db5;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   BACKGROUND ANIMATION
+======================================== */
+
+@keyframes pastel-rgb-shift {
+  0% {
+    background-position: 0% 50%, 100% 100%, 0% 50%;
+  }
+
+  25% {
+    background-position: 0% 50%, 100% 100%, 100% 50%;
+  }
+
+  50% {
+    background-position: 0% 50%, 100% 100%, 100% 100%;
+  }
+
+  75% {
+    background-position: 0% 50%, 100% 100%, 0% 100%;
+  }
+
+  100% {
+    background-position: 0% 50%, 100% 100%, 0% 50%;
+  }
+}
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
 
 .app-shell {
   width: min(1800px, 100%);
   min-height: 100vh;
   margin: 0 auto;
   padding: 16px;
+
   display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.65fr) minmax(0, 0.7fr);
+  grid-template-columns:
+    minmax(245px, 0.86fr) minmax(0, 1.65fr) minmax(245px, 0.7fr);
+
   gap: 16px;
 }
 
 .panel {
   min-width: 0;
+  overflow: hidden;
+
   background: var(--panel);
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 17px;
   box-shadow: var(--shadow);
-  overflow: hidden;
 }
 
 .gallery-panel,
@@ -102,18 +130,20 @@ button:focus-visible,
   flex-direction: column;
 }
 
-/* Gallery branding */
+/* ========================================
+   GALLERY BRAND
+======================================== */
 
 .brand {
-  position: relative;
   padding: 24px 12px 18px;
   text-align: center;
+
   border-bottom: 1px solid #e8e6ff;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.5),
-    rgba(246, 245, 255, 0.35)
-  );
+
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.5),
+      rgba(246, 245, 255, 0.35));
 }
 
 .brand-title {
@@ -121,9 +151,10 @@ button:focus-visible,
   justify-content: center;
   align-items: center;
   gap: 9px;
+
   color: #4d42b5;
-  font-weight: 1000;
   font-size: clamp(23px, 2vw, 34px);
+  font-weight: 900;
   letter-spacing: 0.2px;
   white-space: nowrap;
 }
@@ -135,12 +166,15 @@ button:focus-visible,
 
 .brand p {
   margin: 3px 0 0;
-  color: #7169c7;
+
+  color: #625a9e;
   font-size: 18px;
   font-weight: 700;
 }
 
-/* Gallery filters */
+/* ========================================
+   GALLERY FILTERS
+======================================== */
 
 .gallery-controls {
   padding: 18px 20px 10px;
@@ -148,8 +182,9 @@ button:focus-visible,
 
 .filter-tabs {
   display: flex;
-  padding: 4px;
   gap: 4px;
+
+  padding: 4px;
   background: #efedff;
   border-radius: 12px;
 }
@@ -157,14 +192,22 @@ button:focus-visible,
 .filter-tab {
   flex: 1;
   min-width: 0;
+  min-height: 40px;
+  padding: 9px 6px;
+
   border: 0;
   border-radius: 9px;
-  background: transparent;
-  padding: 9px 6px;
+
   color: var(--purple);
+  background: transparent;
+
   font-size: 15px;
   font-weight: 800;
-  transition: background 0.18s, color 0.18s, transform 0.18s;
+
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
 }
 
 .filter-tab:hover {
@@ -173,16 +216,19 @@ button:focus-visible,
 
 .filter-tab.active {
   color: white;
-  background: var(--lavender-deep);
+  background: #6250c7;
   box-shadow: 0 4px 12px #9184e94a;
 }
 
-/* Gallery grid */
+/* ========================================
+   GALLERY GRID
+======================================== */
 
 .gallery-grid {
   flex: 1;
   min-height: 0;
   padding: 12px 20px 18px;
+
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
@@ -195,10 +241,16 @@ button:focus-visible,
   aspect-ratio: 1 / 1.02;
   padding: 0;
   overflow: hidden;
+
   border: 2px solid #e4e0ff;
   border-radius: 10px;
+
   background: #f7f1ff;
-  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+
+  transition:
+    transform 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s;
 }
 
 .art-card:hover {
@@ -211,224 +263,315 @@ button:focus-visible,
   box-shadow: 0 0 0 3px #a79cf12b;
 }
 
-.art-card canvas {
+.art-select {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+
+  border: 0;
+  background: transparent;
+  text-align: inherit;
+}
+
+.art-select:focus-visible {
+  outline: 3px solid #f18db5;
+  outline-offset: -4px;
+}
+
+.art-select canvas {
   display: block;
   width: 100%;
   height: 100%;
+
   image-rendering: pixelated;
 }
 
-.art-card .art-name {
+.art-name {
   position: absolute;
   inset: auto 0 0;
+
   padding: 19px 4px 6px;
+
   color: white;
   font-size: 12px;
   font-weight: 900;
   text-align: center;
+
   background: linear-gradient(transparent, #2f2869a6);
+
   opacity: 0;
   transition: opacity 0.18s;
 }
 
 .art-card:hover .art-name,
+.art-card:focus-within .art-name,
 .art-card.selected .art-name {
   opacity: 1;
 }
 
-.favorite-toggle {
+.art-card-actions {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 27px;
-  height: 27px;
+  z-index: 2;
+  top: 5px;
+  right: 5px;
+}
+
+.favorite-toggle {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+
+  display: grid;
+  place-items: center;
+
   border: 0;
   border-radius: 50%;
-  color: #a09ad5;
-  background: #ffffffdb;
-  font-size: 17px;
+
+  color: #756cae;
+  background: #ffffffed;
+
+  font-size: 20px;
   line-height: 1;
 }
 
 .favorite-toggle.is-favorite {
-  color: #ee79aa;
+  color: #d94f89;
 }
 
-/* Gallery pagination */
+/* ========================================
+   GALLERY PAGINATION
+======================================== */
 
 .gallery-footer {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 28px;
+
   padding: 13px 16px 18px;
+
   border-top: 1px solid #e8e6ff;
+
+  color: #6257c7;
   background: #faf9ff;
+
   font-size: 17px;
   font-weight: 800;
-  color: #6257c7;
 }
 
 .page-arrow {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 8px;
+
   border: 0;
-  background: transparent;
+
   color: var(--purple);
+  background: transparent;
+
   font-size: 34px;
   line-height: 1;
-  padding: 0 8px;
 }
 
 .page-arrow:disabled {
   opacity: 0.25;
-  cursor: default;
 }
 
-/* Coloring canvas */
+/* ========================================
+   CANVAS PANEL
+======================================== */
 
 .canvas-panel {
-  display: flex;
-  flex-direction: column;
   position: relative;
   min-width: 0;
+
+  display: flex;
+  flex-direction: column;
 }
+
+/* ========================================
+   CANVAS HEADER
+======================================== */
 
 .canvas-header {
   min-height: 82px;
   padding: 16px 24px;
+
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 20px;
+
   border-bottom: 1px solid #e9e7ff;
 }
 
 .puzzle-title-wrap {
+  min-width: 0;
+
   display: flex;
   align-items: center;
   gap: 13px;
-  min-width: 0;
 }
 
 .back-button {
-  flex-shrink: 0;
+  flex: 0 0 auto;
+
   width: 39px;
   height: 39px;
+  padding: 0 0 4px;
+
   border: 0;
   border-radius: 12px;
-  background: #f0efff;
+
   color: var(--purple);
+  background: #f0efff;
+
   font-size: 34px;
   line-height: 1;
-  padding: 0 0 4px;
 }
 
 h1 {
   margin: 0;
+
+  color: #3e35a5;
+
   font-size: 21px;
   line-height: 1.2;
   font-weight: 900;
-  color: #3e35a5;
 }
 
 #puzzle-subtitle {
   margin: 3px 0 0;
+
+  color: var(--muted);
+
   font-size: 12px;
-  color: #9690d5;
   font-weight: 700;
 }
 
-/* Coloring progress */
+/* ========================================
+   PROGRESS BAR
+======================================== */
 
 .progress-wrap {
+  min-width: 190px;
+
   display: flex;
   align-items: center;
   gap: 13px;
-  min-width: 190px;
 }
 
 #progress-label {
-  white-space: nowrap;
-  font-size: 17px;
   color: #5d51c7;
+
+  white-space: nowrap;
+
+  font-size: 17px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .progress-track {
-  flex-shrink: 0;
-  height: 13px;
   width: 115px;
+  height: 13px;
   overflow: hidden;
-  background: #e4e1fb;
+
   border-radius: 99px;
+  background: #e4e1fb;
 }
 
 .progress-bar {
   width: 0;
   height: 100%;
+
   border-radius: inherit;
+
   background: linear-gradient(90deg, #8a7be9, #e7a6d0);
+
   transition: width 0.2s;
 }
 
-/* Coloring grid */
+/* ========================================
+   PIXEL CANVAS
+======================================== */
 
 .canvas-scroll {
   flex: 1;
   min-height: 0;
+  padding: clamp(12px, 2vw, 28px);
+
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: clamp(12px, 2vw, 28px);
+
   overflow: auto;
 }
 
-.pixel-grid,
-#pixel-grid {
+.pixel-grid {
   width: min(100%, 576px);
   aspect-ratio: 1 / 1;
-  height: auto;
+  flex: 0 0 auto;
+
   display: grid;
   grid-template-columns: repeat(24, minmax(0, 1fr));
   grid-template-rows: repeat(24, minmax(0, 1fr));
   gap: 0;
+
   padding: 0;
+  overflow: hidden;
+
   border-top: 1px solid #aaa8c9;
   border-left: 1px solid #aaa8c9;
+
   background: #f2f1ff;
-  overflow: hidden;
-  touch-action: manipulation;
+
+  touch-action: none;
   user-select: none;
 }
 
-.pixel,
-#pixel-grid .pixel {
-  min-width: 0;
-  min-height: 0;
+.pixel {
   width: 100%;
   height: 100%;
-  aspect-ratio: 1 / 1;
+  min-width: 0;
+  min-height: 0;
   margin: 0;
   padding: 0;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   border: 0;
   border-right: 1px solid #aaa8c9;
   border-bottom: 1px solid #aaa8c9;
   border-radius: 0;
+
   color: #38374e;
+  background: var(--pixel-bg, #f3f2ff);
+
   font-size: clamp(7px, 0.9vw, 13px);
   font-weight: 700;
   line-height: 1;
-  background: var(--pixel-bg, #f3f2ff);
-  box-shadow: none;
-  transform: none;
+
   transition: background-color 0.08s;
+}
+
+.pixel:hover {
+  z-index: 1;
+  box-shadow: inset 0 0 0 2px #8d7bec;
 }
 
 .pixel.colored {
   color: transparent;
+}
+
+.pixel.color-muted {
+  background-color: #e7e6ed;
+  color: #aaa7b8;
 }
 
 .pixel.correct-flash {
@@ -441,38 +584,54 @@ h1 {
   }
 }
 
-/* Canvas footer */
+/* ========================================
+   CANVAS FOOTER
+======================================== */
 
 .canvas-bottom {
+  padding: 10px 24px 16px;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 10px 24px 16px;
-  color: #918bd0;
+
+  color: var(--muted);
+
   font-size: 13px;
   font-weight: 700;
 }
 
 .text-button {
+  min-height: 40px;
+  padding: 6px 10px;
+
   border: 0;
-  background: transparent;
+
   color: var(--purple);
+  background: transparent;
+
   font-weight: 900;
   white-space: nowrap;
 }
 
-/* Completion banner */
+/* ========================================
+   COMPLETION MESSAGE
+======================================== */
 
 .completion-banner {
   margin: 0 20px 18px;
   padding: 13px 16px;
-  border-radius: 14px;
-  background: #fce8f2;
+
   display: flex;
   align-items: center;
   gap: 12px;
+
+  border-radius: 14px;
+
   color: #6c429b;
+  background: #fce8f2;
+
   animation: pop-in 0.25s ease;
 }
 
@@ -481,12 +640,13 @@ h1 {
 }
 
 .completion-icon {
-  font-size: 28px;
   color: #e98ab6;
+  font-size: 28px;
 }
 
 .completion-banner div {
   flex: 1;
+
   display: flex;
   flex-direction: column;
 }
@@ -500,11 +660,15 @@ h1 {
 }
 
 .completion-banner button {
+  min-height: 38px;
+  padding: 8px 13px;
+
   border: 0;
   border-radius: 9px;
-  padding: 8px 13px;
+
   color: white;
   background: #8a79e8;
+
   font-weight: 900;
 }
 
@@ -520,17 +684,20 @@ h1 {
   }
 }
 
-/* Color palette */
+/* ========================================
+   COLOR PALETTE PANEL
+======================================== */
 
 .palette-panel {
   padding: 0 18px 17px;
 }
 
 .palette-heading {
+  padding: 24px 6px 6px;
+
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 24px 6px 6px;
 }
 
 .palette-icon {
@@ -540,40 +707,54 @@ h1 {
 
 h2 {
   margin: 0;
+
+  color: #4037a5;
+
   font-size: 21px;
   font-weight: 900;
-  color: #4037a5;
 }
 
 .palette-instruction {
   margin: 2px 6px 14px;
+
+  color: var(--muted);
+
   font-size: 12px;
-  color: #9690d5;
   font-weight: 700;
 }
+
+/* ========================================
+   PALETTE ITEMS
+======================================== */
 
 .palette-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  min-width: 0;
 }
 
 .palette-item {
-  display: grid;
-  grid-template-columns: 26px 42px minmax(0, 1fr);
-  align-items: center;
-  gap: 11px;
   width: 100%;
-  min-width: 0;
   min-height: 59px;
   padding: 7px 11px;
+
+  display: grid;
+  grid-template-columns: 26px 42px 1fr;
+  align-items: center;
+  gap: 11px;
+
   border: 2px solid transparent;
   border-radius: 13px;
+
+  color: #5146a9;
   background: #f7f6ff;
+
   text-align: left;
-  color: #5e53c6;
-  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    transform 0.15s;
 }
 
 .palette-item:hover {
@@ -595,49 +776,62 @@ h2 {
 .swatch {
   width: 40px;
   height: 40px;
+
   border: 1px solid #aaa7cb;
   border-radius: 9px;
+
   box-shadow: inset 0 0 0 1px #ffffff30;
 }
 
 .palette-name {
-  min-width: 0;
   font-size: 15px;
   font-weight: 800;
 }
 
 .palette-count {
   display: block;
-  font-size: 11px;
-  color: #a29bdc;
-  font-weight: 700;
   margin-top: 1px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  font-weight: 700;
 }
 
-/* Coloring tools */
+/* ========================================
+   TOOL BUTTONS
+======================================== */
 
 .tool-buttons {
+  margin-top: auto;
+  padding-top: 22px;
+
   display: flex;
   flex-direction: column;
   gap: 9px;
-  margin-top: auto;
-  padding-top: 22px;
 }
 
 .tool-button {
-  min-width: 0;
   min-height: 52px;
+
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 12px;
+
   border: 2px solid #d7d2ff;
   border-radius: 13px;
-  color: #6457cf;
+
+  color: #5146a9;
   background: transparent;
+
   font-size: 16px;
   font-weight: 900;
-  transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+
+  transition:
+    transform 0.15s,
+    background 0.15s,
+    box-shadow 0.15s;
 }
 
 .tool-button:hover {
@@ -651,14 +845,17 @@ h2 {
 }
 
 .tool-button.primary {
-  color: white;
   border-color: transparent;
-  background: linear-gradient(135deg, #8e7ceb, #8372e2);
+
+  color: white;
+
+  background: linear-gradient(135deg, #806bdc, #705dce);
+
   box-shadow: 0 5px 13px #8170e52e;
 }
 
 .tool-button.primary:hover {
-  background: linear-gradient(135deg, #7e6bdd, #7563d5);
+  background: linear-gradient(135deg, #725ecf, #6451c1);
 }
 
 .tool-button.active-tool {
@@ -666,17 +863,22 @@ h2 {
   background: #eeebff;
 }
 
-/* Tips and save indicator */
+/* ========================================
+   TIP CARD
+======================================== */
 
 .tip-card {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 13px 12px;
   margin-top: 17px;
+  padding: 13px 12px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
   border-radius: 13px;
+
+  color: #554b9e;
   background: #f5f3ff;
-  color: #7167c9;
 }
 
 .tip-icon {
@@ -686,22 +888,30 @@ h2 {
 
 .tip-card p {
   margin: 0;
+
   font-size: 12px;
   line-height: 1.5;
   font-weight: 700;
 }
 
 .tip-card strong {
-  color: #5146b8;
+  color: #4034aa;
 }
 
+/* ========================================
+   SAVE NOTE
+======================================== */
+
 .save-note {
+  margin-top: 12px;
+
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 7px;
-  margin-top: 12px;
-  color: #9c96d1;
+
+  color: var(--muted);
+
   font-size: 11px;
   font-weight: 800;
 }
@@ -709,27 +919,45 @@ h2 {
 .save-dot {
   width: 7px;
   height: 7px;
-  background: #8bd8b2;
+
   border-radius: 50%;
+
+  background: #39865f;
   box-shadow: 0 0 0 3px #8bd8b225;
 }
 
+/* ========================================
+   TOAST MESSAGE
+======================================== */
+
 .toast {
   position: fixed;
+  z-index: 20;
   left: 50%;
   bottom: 24px;
-  transform: translate(-50%, 12px);
+
+  max-width: calc(100% - 32px);
   padding: 11px 17px;
+
   border-radius: 12px;
+
   color: white;
   background: #4940a9;
+
   box-shadow: 0 8px 24px #342b7b38;
+
   font-size: 14px;
   font-weight: 800;
+  text-align: center;
+
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s, transform 0.2s;
-  z-index: 20;
+
+  transform: translate(-50%, 12px);
+
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
 }
 
 .toast.show {
@@ -737,7 +965,9 @@ h2 {
   transform: translate(-50%, 0);
 }
 
-/* Large screens */
+/* ========================================
+   LARGE DESKTOP
+======================================== */
 
 @media (min-width: 1500px) {
   .gallery-grid {
@@ -750,29 +980,57 @@ h2 {
   }
 }
 
-/* Tablet and medium layouts */
+/* ========================================
+   SMALL DESKTOP / TABLET LANDSCAPE
+======================================== */
 
-@media (min-width: 701px) and (max-width: 1120px) {
+@media (max-width: 1120px) and (min-width: 701px) {
   .app-shell {
-    grid-template-columns: 230px minmax(0, 1fr);
+    grid-template-columns:
+      minmax(210px, 0.75fr) minmax(0, 1.65fr);
+
     gap: 12px;
     padding: 12px;
   }
 
+  .gallery-controls {
+    padding-inline: 12px;
+  }
+
+  .gallery-grid {
+    padding-inline: 12px;
+    gap: 10px;
+  }
+
+  .canvas-header {
+    padding-inline: 16px;
+    gap: 10px;
+  }
+
+  .progress-wrap {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .progress-track {
+    width: 90px;
+  }
+
   .palette-panel {
     grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
+
+    padding: 12px 16px;
+
+    display: grid;
+    grid-template-columns:
+      minmax(130px, 0.7fr) minmax(0, 2fr) minmax(220px, 1.4fr);
+
     align-items: center;
-    gap: 12px;
-    padding: 12px 16px 16px;
-    height: auto;
-    min-height: 0;
+    gap: 14px;
   }
 
   .palette-heading {
-    align-self: flex-start;
-    padding: 4px 0;
+    padding: 6px 0;
   }
 
   .palette-instruction {
@@ -782,20 +1040,15 @@ h2 {
   .palette-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    width: min(100%, 440px);
+    gap: 7px;
   }
 
   .palette-item {
-    grid-template-columns: 20px 32px;
-    justify-content: center;
-    gap: 6px;
     min-height: 48px;
     padding: 5px;
-  }
 
-  .palette-number {
-    font-size: 16px;
+    grid-template-columns: 20px 32px 1fr;
+    gap: 6px;
   }
 
   .swatch {
@@ -804,119 +1057,75 @@ h2 {
     border-radius: 7px;
   }
 
-  .palette-name,
+  .palette-number {
+    font-size: 16px;
+  }
+
+  .palette-name {
+    font-size: 12px;
+  }
+
   .palette-count {
     display: none;
   }
 
+  /* Stack tablet tools to prevent label overlap */
+
   .tool-buttons {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap: 10px;
-    width: min(100%, 440px);
     margin: 0;
     padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
   }
 
   .tool-button {
-    flex: 1;
+    width: 100%;
     min-width: 0;
-    min-height: 48px;
-    padding: 6px 8px;
-    gap: 6px;
-    font-size: 12px;
-    white-space: normal;
-    text-align: center;
+    min-height: 42px;
+    padding: 7px 10px;
+
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+
+    font-size: 13px;
+    white-space: nowrap;
   }
 
   .tool-button span {
-    font-size: 20px;
+    flex: 0 0 auto;
+    font-size: 19px;
   }
 
   .tip-card,
   .save-note {
     display: none;
   }
-
-  .palette-item:hover,
-  .tool-button:hover {
-    transform: none;
-  }
 }
 
-/* Compact tablet palette: 701px to 770px */
+/* ========================================
+   NARROW TABLETS: PALETTE SPACING FIX
+======================================== */
 
-@media (min-width: 701px) and (max-width: 770px) {
-  .app-shell {
-    padding: 8px;
-    gap: 8px;
-    grid-template-columns: 230px minmax(0, 1fr);
-  }
-
-  .palette-panel {
-    gap: 9px;
-    padding: 10px 12px 14px;
-  }
-
-  .palette-list,
-  .tool-buttons {
-    width: min(100%, 360px);
-  }
-
+@media (max-width: 760px) and (min-width: 701px) {
   .palette-list {
-    gap: 5px;
-  }
-
-  .palette-item {
-    grid-template-columns: 17px 25px;
-    gap: 4px;
-    min-height: 42px;
-    padding: 4px;
-  }
-
-  .palette-number {
-    font-size: 14px;
-  }
-
-  .swatch {
-    width: 24px;
-    height: 24px;
-  }
-
-  .tool-buttons {
-    gap: 6px;
-  }
-
-  .tool-button {
-    flex-direction: column;
-    min-height: 55px;
-    gap: 3px;
-    padding: 5px 3px;
-    font-size: 10px;
-    line-height: 1.2;
-  }
-
-  .tool-button span {
-    font-size: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Hide color names on tablet-sized screens */
-
-@media (min-width: 701px) and (max-width: 1030px) {
-  .palette-name {
-    display: none;
-  }
-}
-
-/* Mobile screens */
+/* ========================================
+   MOBILE
+======================================== */
 
 @media (max-width: 700px) {
   .app-shell {
+    min-height: 100vh;
+    padding: 9px;
+
     display: flex;
     flex-direction: column;
-    padding: 9px;
     gap: 10px;
   }
 
@@ -926,14 +1135,18 @@ h2 {
 
   .canvas-panel {
     order: 2;
-    min-height: 510px;
+    min-height: 0;
   }
 
   .palette-panel {
     order: 3;
-    display: flex;
+
     padding: 10px 12px 14px;
+
+    display: flex;
   }
+
+  /* Brand */
 
   .brand {
     padding: 15px 8px 10px;
@@ -947,35 +1160,58 @@ h2 {
     font-size: 15px;
   }
 
+  /* Gallery */
+
   .gallery-controls {
     padding: 10px 12px 4px;
   }
 
+  .filter-tab {
+    min-height: 36px;
+    padding: 7px 4px;
+    font-size: 13px;
+  }
+
   .gallery-grid {
+    flex: initial;
+    padding: 8px 12px 12px;
+
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-    padding: 8px 12px 12px;
   }
 
   .art-card {
     border-radius: 8px;
   }
 
-  .art-card .art-name {
+  .art-name {
     display: none;
   }
 
+  .art-card-actions {
+    top: 2px;
+    right: 2px;
+  }
+
   .favorite-toggle {
-    top: 3px;
-    right: 3px;
-    width: 22px;
-    height: 22px;
-    font-size: 14px;
+    width: 30px;
+    height: 30px;
+    font-size: 17px;
   }
 
   .gallery-footer {
+    gap: 18px;
     padding: 7px;
+    font-size: 15px;
   }
+
+  .page-arrow {
+    min-width: 36px;
+    min-height: 36px;
+    font-size: 29px;
+  }
+
+  /* Canvas header */
 
   .canvas-header {
     min-height: 69px;
@@ -983,9 +1219,14 @@ h2 {
     gap: 8px;
   }
 
+  .puzzle-title-wrap {
+    gap: 8px;
+  }
+
   .back-button {
     width: 34px;
     height: 34px;
+    font-size: 29px;
   }
 
   h1 {
@@ -996,8 +1237,11 @@ h2 {
     display: none;
   }
 
+  /* Progress */
+
   .progress-wrap {
     min-width: 0;
+
     flex-direction: column;
     align-items: flex-end;
     gap: 4px;
@@ -1012,25 +1256,44 @@ h2 {
     height: 8px;
   }
 
+  /* Pixel grid */
+
   .canvas-scroll {
-    padding: 12px;
+    flex: initial;
     min-height: 0;
+    padding: 12px;
+
+    overflow: visible;
   }
 
-  .pixel-grid,
-  #pixel-grid {
+  .pixel-grid {
     width: min(100%, 520px);
+    max-width: 100%;
   }
 
-  .pixel,
-  #pixel-grid .pixel {
+  .pixel {
     font-size: clamp(5px, 1.7vw, 10px);
   }
+
+  /* Canvas footer */
 
   .canvas-bottom {
     padding: 8px 12px 12px;
     font-size: 11px;
   }
+
+  .completion-banner {
+    margin: 0 12px 12px;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .completion-banner button {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+  /* Palette */
 
   .palette-heading {
     padding: 3px 2px 8px;
@@ -1046,39 +1309,58 @@ h2 {
   }
 
   .palette-list {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
   }
 
   .palette-item {
-    grid-template-columns: 20px 32px minmax(0, 1fr);
     min-height: 49px;
     padding: 5px 7px;
+
+    grid-template-columns: 20px 32px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .swatch {
+    width: 30px;
+    height: 30px;
+  }
+
+  .palette-number {
+    font-size: 16px;
   }
 
   .palette-name {
-    display: block;
     font-size: 13px;
-    overflow-wrap: normal;
   }
 
+  /* Tools */
+
   .tool-buttons {
+    padding-top: 12px;
+
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
-    padding-top: 12px;
   }
 
   .tool-button {
     min-height: 48px;
+
     flex-direction: column;
     gap: 1px;
-    font-size: 11px;
+
     border-radius: 10px;
+
+    font-size: 11px;
   }
 
   .tool-button span {
     font-size: 19px;
   }
+
+  /* Mobile tip and save note */
 
   .tip-card {
     display: flex;
@@ -1094,49 +1376,87 @@ h2 {
   }
 }
 
-/* PC performance and coloring cursor */
+/* ========================================
+   SMALL PHONES
+======================================== */
 
-@media (min-width: 771px) {
-  body {
-    background-size: 400% 400%;
-    animation: pastel-rgb-shift 30s ease-in-out infinite;
-    background-position: 0% 50%;
+@media (max-width: 380px) {
+  .app-shell {
+    padding: 6px;
+    gap: 8px;
   }
 
-  #pixel-grid .pixel,
-  .pixel-grid .pixel {
-    cursor: crosshair;
-    transition: none;
+  .brand-title {
+    font-size: 22px;
   }
 
-  #pixel-grid .pixel:hover,
-  .pixel-grid .pixel:hover {
-    box-shadow: none;
+  .brand p {
+    font-size: 13px;
   }
 
-  .art-card,
-  .palette-item,
-  .tool-button,
-  .filter-tab {
-    transition: none;
+  .gallery-grid {
+    gap: 6px;
+    padding-inline: 8px;
   }
 
-  .art-card:hover,
-  .palette-item:hover,
-  .tool-button:hover,
-  .filter-tab:hover {
-    transform: none;
+  .favorite-toggle {
+    width: 26px;
+    height: 26px;
+    font-size: 15px;
+  }
+
+  .canvas-header {
+    padding-inline: 9px;
+  }
+
+  h1 {
+    font-size: 16px;
+  }
+
+  .progress-track {
+    width: 75px;
+  }
+
+  .canvas-scroll {
+    padding: 8px;
+  }
+
+  .palette-panel {
+    padding-inline: 9px;
+  }
+
+  .palette-item {
+    grid-template-columns: 17px 27px minmax(0, 1fr);
+    gap: 4px;
+    padding-inline: 4px;
+  }
+
+  .swatch {
+    width: 26px;
+    height: 26px;
+  }
+
+  .palette-name {
+    font-size: 11px;
+  }
+
+  .tool-button {
+    font-size: 10px;
   }
 }
 
-/* Reduced motion accessibility */
+/* ========================================
+   REDUCED MOTION
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

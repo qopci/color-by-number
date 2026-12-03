@@ -3,16 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#c9c6f5">
+    <meta name="description"
+        content="Enjoy Pixel Colors, a relaxing color-by-number game. Choose from cute pixel art designs, pick your colors, and bring each picture to life.">
 
     <title>Pixel Colors — Color by Number</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Press+Start+2P&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
 
     <link rel="icon" type="image/webp" href="images/palette.webp">
@@ -22,22 +23,20 @@
 <body>
     <main class="app-shell">
 
-        <!-- Gallery Panel -->
-        <aside class="panel gallery-panel">
+        <aside class="panel gallery-panel" aria-label="Picture gallery">
             <header class="brand">
                 <div class="brand-title">
-                    Pixel Colors <span class="heart">♥</span>
+                    Pixel Colors <span class="heart" aria-hidden="true">♥</span>
                 </div>
                 <p>Color by Number</p>
             </header>
 
             <div class="gallery-controls">
                 <div class="filter-tabs" role="group" aria-label="Filter pictures">
-                    <button class="filter-tab active" data-filter="all">
+                    <button class="filter-tab active" data-filter="all" aria-pressed="true">
                         All
                     </button>
-
-                    <button class="filter-tab" data-filter="favorites">
+                    <button class="filter-tab" data-filter="favorites" aria-pressed="false">
                         ♡ Favorites
                     </button>
                 </div>
@@ -46,23 +45,22 @@
             <div id="gallery" class="gallery-grid" aria-label="Choose a picture"></div>
 
             <footer class="gallery-footer">
-                <button id="prev-page" class="page-arrow" aria-label="Previous page">
+                <button id="prev-page" class="page-arrow" type="button" aria-label="Previous page" disabled>
                     ‹
                 </button>
 
-                <span id="page-count">1 / 2</span>
+                <span id="page-count" aria-live="polite">1 / 3</span>
 
-                <button id="next-page" class="page-arrow" aria-label="Next page">
+                <button id="next-page" class="page-arrow" type="button" aria-label="Next page">
                     ›
                 </button>
             </footer>
         </aside>
 
-        <!-- Coloring Canvas Panel -->
-        <section class="panel canvas-panel">
+        <section class="panel canvas-panel" aria-label="Coloring area">
             <header class="canvas-header">
                 <div class="puzzle-title-wrap">
-                    <button id="back-to-gallery" class="back-button" aria-label="Back to gallery">
+                    <button id="back-to-gallery" class="back-button" type="button" aria-label="Previous picture">
                         ‹
                     </button>
 
@@ -73,44 +71,43 @@
                 </div>
 
                 <div class="progress-wrap">
-                    <span id="progress-label">0 / 100</span>
-
-                    <div class="progress-track">
+                    <span id="progress-label" aria-live="polite">0 / 576</span>
+                    <div class="progress-track" role="progressbar" aria-label="Picture completion" aria-valuemin="0"
+                        aria-valuemax="576" aria-valuenow="0">
                         <div id="progress-bar" class="progress-bar"></div>
                     </div>
                 </div>
             </header>
 
             <div class="canvas-scroll">
-                <div id="pixel-grid" class="pixel-grid" role="grid" aria-label="Coloring grid"></div>
+                <div id="pixel-grid" class="pixel-grid" role="group" aria-label="Coloring grid"></div>
             </div>
 
             <div class="canvas-bottom">
-                <span id="status-message">
+                <span id="status-message" aria-live="polite">
                     Choose a color, then tap matching numbers!
                 </span>
 
-                <button id="hint-button" class="text-button">
+                <button id="hint-button" class="text-button" type="button">
                     ✦ Hint
                 </button>
             </div>
 
             <div id="completion-banner" class="completion-banner" hidden>
-                <span class="completion-icon">✦</span>
+                <span class="completion-icon" aria-hidden="true">✦</span>
 
                 <div>
                     <strong>Picture complete!</strong>
                     <span>You made something adorable.</span>
                 </div>
 
-                <button id="keep-coloring">Yay!</button>
+                <button id="keep-coloring" type="button">Yay!</button>
             </div>
         </section>
 
-        <!-- Color Palette Panel -->
-        <aside class="panel palette-panel">
+        <aside class="panel palette-panel" aria-label="Color tools">
             <header class="palette-heading">
-                <span class="palette-icon">◉</span>
+                <span class="palette-icon" aria-hidden="true">◉</span>
                 <h2>Color Palette</h2>
             </header>
 
@@ -121,22 +118,21 @@
             <div id="palette-list" class="palette-list"></div>
 
             <div class="tool-buttons">
-                <button id="fill-button" class="tool-button primary">
-                    <span>✎</span> Fill color
+                <button id="fill-button" class="tool-button primary" type="button">
+                    <span aria-hidden="true">✎</span> Fill color
                 </button>
 
-                <button id="eraser-button" class="tool-button">
-                    <span>◇</span> Eraser
+                <button id="eraser-button" class="tool-button" type="button">
+                    <span aria-hidden="true">◇</span> Eraser
                 </button>
 
-                <button id="reset-button" class="tool-button">
-                    <span>↻</span> Reset picture
+                <button id="reset-button" class="tool-button" type="button">
+                    <span aria-hidden="true">↻</span> Reset picture
                 </button>
             </div>
 
             <div class="tip-card">
-                <span class="tip-icon">☼</span>
-
+                <span class="tip-icon" aria-hidden="true">☼</span>
                 <p>
                     <strong>Little tip!</strong><br>
                     Click a number in the palette, then tap matching pixels.
@@ -146,14 +142,16 @@
             </div>
 
             <div class="save-note">
-                <span class="save-dot"></span>
+                <span class="save-dot" aria-hidden="true"></span>
                 Your progress saves automatically
             </div>
         </aside>
 
     </main>
-    
+
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="script.js"></script>
+
+    <script src="script.js" defer></script>
 </body>
+
 </html>

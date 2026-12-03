@@ -1,7 +1,13 @@
 "use strict";
 
+// --------------------------------------------------
+// CONSTANTS
+// --------------------------------------------------
+
 const SIZE = 24;
+const TOTAL_PIXELS = SIZE * SIZE;
 const PAGE_SIZE = 8;
+
 const STORAGE_KEY = "pixel-colors-progress-v1";
 const FAVORITES_KEY = "pixel-colors-favorites-v1";
 
@@ -16,6 +22,10 @@ const PALETTE = [
 
 const $ = selector => document.querySelector(selector);
 
+// --------------------------------------------------
+// STORAGE
+// --------------------------------------------------
+
 function readJSON(key, fallback) {
     try {
         return JSON.parse(localStorage.getItem(key)) ?? fallback;
@@ -24,8 +34,15 @@ function readJSON(key, fallback) {
     }
 }
 
+const favorites = new Set(readJSON(FAVORITES_KEY, []));
+const savedProgress = readJSON(STORAGE_KEY, {});
+
+// --------------------------------------------------
+// GRID DRAWING HELPERS
+// --------------------------------------------------
+
 function blankGrid() {
-    return Array(SIZE * SIZE).fill(4);
+    return Array(TOTAL_PIXELS).fill(4);
 }
 
 function paintRect(grid, color, row1, col1, row2, col2) {
@@ -64,14 +81,12 @@ function makeCat() {
     paintRect(grid, 5, 5, 15, 8, 18);
     paintRect(grid, 2, 6, 6, 7, 7);
     paintRect(grid, 2, 6, 16, 7, 17);
-
     paintEllipse(grid, 1, 13, 12, 5, 6);
     paintRect(grid, 6, 10, 9, 10, 9);
     paintRect(grid, 6, 10, 14, 10, 14);
     paintRect(grid, 2, 14, 11, 14, 12);
     paintRect(grid, 6, 15, 11, 15, 12);
     paintRect(grid, 6, 16, 11, 16, 12);
-
     paintEllipse(grid, 2, 15, 8, 1, 2);
     paintEllipse(grid, 2, 15, 16, 1, 2);
     paintRect(grid, 3, 18, 8, 19, 15);
@@ -87,7 +102,6 @@ function makeFlower() {
     paintEllipse(grid, 2, 14, 12, 3, 3);
     paintEllipse(grid, 2, 11, 16, 3, 3);
     paintEllipse(grid, 2, 11, 12, 2, 2);
-
     paintRect(grid, 3, 13, 11, 21, 12);
     paintEllipse(grid, 3, 17, 9, 2, 3);
     paintEllipse(grid, 3, 18, 15, 2, 3);
@@ -105,7 +119,6 @@ function makeBunny() {
     paintEllipse(grid, 5, 6, 15, 5, 2);
     paintEllipse(grid, 2, 6, 9, 4, 1);
     paintEllipse(grid, 2, 6, 15, 4, 1);
-
     paintEllipse(grid, 1, 14, 8, 1, 2);
     paintEllipse(grid, 1, 14, 16, 1, 2);
     paintRect(grid, 6, 13, 9, 13, 9);
@@ -140,7 +153,6 @@ function makeFrog() {
     paintEllipse(grid, 3, 7, 17, 3, 3);
     paintEllipse(grid, 1, 7, 7, 1, 1);
     paintEllipse(grid, 1, 7, 17, 1, 1);
-
     paintRect(grid, 6, 13, 8, 13, 8);
     paintRect(grid, 6, 13, 15, 13, 15);
     paintRect(grid, 1, 15, 10, 15, 13);
@@ -161,7 +173,6 @@ function makeButterfly() {
     paintRect(grid, 5, 7, 11, 16, 12);
     paintRect(grid, 6, 6, 10, 6, 9);
     paintRect(grid, 6, 6, 14, 6, 15);
-
     paintEllipse(grid, 1, 8, 8, 1, 1);
     paintEllipse(grid, 1, 8, 16, 1, 1);
     paintEllipse(grid, 1, 15, 8, 1, 1);
@@ -170,53 +181,40 @@ function makeButterfly() {
     return grid;
 }
 
-
 function makeCherries() {
     const grid = blankGrid();
 
     paintEllipse(grid, 3, 7, 5, 2, 3);
     paintRect(grid, 5, 7, 7, 8, 8);
-
     paintRect(grid, 3, 8, 9, 9, 10);
     paintRect(grid, 3, 9, 10, 10, 11);
     paintRect(grid, 3, 10, 11, 11, 12);
-
     paintRect(grid, 3, 11, 9, 13, 10);
     paintRect(grid, 3, 13, 8, 15, 9);
-
     paintRect(grid, 3, 11, 12, 13, 13);
     paintRect(grid, 3, 13, 14, 15, 15);
-
     paintEllipse(grid, 2, 16, 8, 4, 4);
     paintEllipse(grid, 2, 16, 16, 4, 4);
-
     paintRect(grid, 1, 15, 6, 15, 7);
     paintRect(grid, 1, 15, 14, 15, 15);
 
     return grid;
 }
 
-
 function makeMountain() {
     const grid = blankGrid();
 
-    // Main mountain silhouette
     for (let row = 5; row <= 21; row++) {
         const halfWidth = Math.floor((row - 5) * 0.78);
         const left = 12 - halfWidth;
         const right = 12 + halfWidth;
 
         for (let col = left; col <= right; col++) {
-            if (col < 0 || col >= SIZE) {
-                continue;
-            }
+            if (col < 0 || col >= SIZE) continue;
 
             let color = row >= 18 ? 5 : 3;
 
-            // Dark outline along the mountain's outer edges
-            if (col === left || col === right) {
-                color = 6;
-            }
+            if (col === left || col === right) color = 6;
 
             grid[row * SIZE + col] = color;
         }
@@ -226,7 +224,6 @@ function makeMountain() {
     paintRect(grid, 1, 7, 10, 8, 14);
     paintRect(grid, 1, 9, 9, 10, 15);
     paintRect(grid, 1, 11, 8, 12, 16);
-
     paintRect(grid, 6, 7, 10, 7, 10);
     paintRect(grid, 6, 8, 10, 8, 11);
     paintRect(grid, 6, 9, 9, 9, 12);
@@ -234,12 +231,10 @@ function makeMountain() {
     paintRect(grid, 6, 11, 8, 11, 14);
     paintRect(grid, 6, 12, 8, 12, 15);
     paintRect(grid, 6, 13, 8, 13, 15);
-
     paintRect(grid, 1, 6, 12, 6, 12);
     paintRect(grid, 1, 7, 11, 7, 12);
     paintRect(grid, 1, 8, 11, 8, 13);
     paintRect(grid, 1, 9, 10, 9, 11);
-
     paintRect(grid, 3, 19, 2, 22, 21);
 
     return grid;
@@ -247,60 +242,71 @@ function makeMountain() {
 
 function makeHeart() {
     const grid = blankGrid();
+
     paintEllipse(grid, 2, 9, 8, 4, 4);
     paintEllipse(grid, 2, 9, 16, 4, 4);
     paintRect(grid, 2, 11, 7, 12, 16);
     paintRect(grid, 2, 13, 9, 14, 14);
     paintRect(grid, 2, 15, 11, 16, 12);
     paintRect(grid, 1, 9, 7, 9, 8);
+
     return grid;
 }
 
 function makeStar() {
     const grid = blankGrid();
+
     paintRect(grid, 2, 3, 11, 7, 12);
     paintRect(grid, 2, 8, 9, 10, 14);
     paintRect(grid, 2, 11, 6, 13, 17);
     paintRect(grid, 2, 14, 9, 16, 14);
     paintRect(grid, 2, 17, 11, 19, 12);
     paintRect(grid, 1, 10, 11, 11, 12);
+
     return grid;
 }
 
 function makeCloud() {
     const grid = blankGrid();
+
     paintEllipse(grid, 1, 12, 7, 4, 4);
     paintEllipse(grid, 1, 10, 12, 5, 5);
     paintEllipse(grid, 1, 12, 17, 4, 4);
     paintRect(grid, 1, 12, 7, 15, 17);
     paintRect(grid, 4, 14, 8, 14, 16);
+
     return grid;
 }
 
 function makeApple() {
     const grid = blankGrid();
+
     paintEllipse(grid, 2, 14, 9, 5, 5);
     paintEllipse(grid, 2, 14, 15, 5, 5);
     paintRect(grid, 2, 15, 7, 16, 17);
     paintRect(grid, 3, 7, 11, 10, 13);
     paintEllipse(grid, 3, 7, 15, 2, 4);
     paintEllipse(grid, 1, 11, 7, 1, 1);
+
     return grid;
 }
 
 function makeFish() {
     const grid = blankGrid();
+
     paintEllipse(grid, 3, 12, 12, 6, 8);
     paintRect(grid, 3, 10, 19, 14, 21);
     paintRect(grid, 1, 10, 6, 10, 7);
     paintRect(grid, 1, 10, 16, 10, 17);
     paintEllipse(grid, 2, 10, 11, 1, 1);
     paintRect(grid, 6, 13, 10, 13, 14);
+
     return grid;
 }
 
 function makeSun() {
     const grid = blankGrid();
+
     paintEllipse(grid, 2, 12, 12, 5, 5);
     paintRect(grid, 3, 3, 11, 6, 12);
     paintRect(grid, 3, 18, 11, 21, 12);
@@ -312,11 +318,13 @@ function makeSun() {
     paintRect(grid, 3, 17, 16, 18, 17);
     paintEllipse(grid, 1, 11, 10, 1, 1);
     paintEllipse(grid, 1, 11, 14, 1, 1);
+
     return grid;
 }
 
 function makeHouse() {
     const grid = blankGrid();
+
     paintRect(grid, 3, 10, 5, 19, 18);
     paintRect(grid, 2, 5, 10, 9, 14);
     paintRect(grid, 2, 6, 8, 8, 16);
@@ -324,11 +332,13 @@ function makeHouse() {
     paintRect(grid, 1, 12, 6, 14, 8);
     paintRect(grid, 1, 12, 16, 14, 18);
     paintRect(grid, 5, 15, 16, 17, 18);
+
     return grid;
 }
 
 function makeCactus() {
     const grid = blankGrid();
+
     paintRect(grid, 3, 5, 11, 13, 13);
     paintRect(grid, 3, 10, 7, 12, 10);
     paintRect(grid, 3, 8, 5, 10, 7);
@@ -336,11 +346,13 @@ function makeCactus() {
     paintRect(grid, 3, 11, 16, 13, 18);
     paintRect(grid, 4, 20, 7, 20, 16);
     paintRect(grid, 1, 7, 12, 8, 12);
+
     return grid;
 }
 
 function makeTurtle() {
     const grid = blankGrid();
+
     paintEllipse(grid, 3, 13, 12, 6, 5);
     paintEllipse(grid, 3, 13, 18, 3, 3);
     paintRect(grid, 4, 17, 10, 18, 10);
@@ -349,11 +361,13 @@ function makeTurtle() {
     paintRect(grid, 4, 19, 14, 20, 15);
     paintRect(grid, 1, 12, 18, 12, 18);
     paintRect(grid, 1, 13, 17, 13, 17);
+
     return grid;
 }
 
 function makeGhost() {
     const grid = blankGrid();
+
     paintEllipse(grid, 1, 10, 12, 7, 6);
     paintRect(grid, 1, 10, 6, 16, 18);
     paintRect(grid, 1, 17, 7, 17, 9);
@@ -361,32 +375,26 @@ function makeGhost() {
     paintRect(grid, 1, 17, 17, 17, 18);
     paintRect(grid, 6, 9, 10, 9, 10);
     paintRect(grid, 6, 9, 14, 9, 14);
+
     return grid;
 }
-
 
 function makePineTree() {
     const grid = blankGrid();
 
     paintRect(grid, 3, 2, 9, 7, 14);
     paintRect(grid, 3, 3, 7, 9, 16);
-
     paintRect(grid, 3, 6, 5, 12, 18);
     paintRect(grid, 3, 7, 4, 14, 19);
-
     paintRect(grid, 3, 10, 2, 16, 21);
     paintRect(grid, 3, 11, 1, 18, 22);
-
     paintRect(grid, 3, 14, 0, 20, 23);
     paintRect(grid, 3, 16, 0, 21, 23);
-
     paintRect(grid, 3, 4, 8, 4, 15);
     paintRect(grid, 3, 8, 5, 8, 18);
     paintRect(grid, 3, 12, 2, 12, 21);
     paintRect(grid, 3, 16, 1, 16, 22);
-
     paintRect(grid, 5, 19, 10, 23, 13);
-
     paintRect(grid, 1, 5, 10, 5, 12);
     paintRect(grid, 1, 9, 7, 9, 10);
     paintRect(grid, 1, 13, 4, 13, 7);
@@ -395,14 +403,15 @@ function makePineTree() {
     return grid;
 }
 
-
 function makeIceCream() {
     const grid = blankGrid();
+
     paintEllipse(grid, 2, 8, 12, 5, 5);
     paintEllipse(grid, 3, 13, 12, 4, 4);
     paintRect(grid, 3, 16, 10, 17, 14);
     paintRect(grid, 3, 18, 11, 16, 13);
     paintEllipse(grid, 1, 8, 10, 1, 1);
+
     return grid;
 }
 
@@ -429,6 +438,7 @@ function makePizza() {
 
 function makeRocket() {
     const grid = blankGrid();
+
     paintEllipse(grid, 1, 7, 12, 3, 3);
     paintRect(grid, 1, 8, 10, 15, 14);
     paintRect(grid, 3, 15, 8, 17, 10);
@@ -436,26 +446,31 @@ function makeRocket() {
     paintRect(grid, 2, 17, 11, 18, 13);
     paintRect(grid, 4, 19, 11, 19, 13);
     paintEllipse(grid, 3, 8, 12, 1, 1);
+
     return grid;
 }
 
 function makeCupcake() {
     const grid = blankGrid();
+
     paintEllipse(grid, 2, 8, 12, 4, 5);
     paintRect(grid, 3, 12, 8, 16, 16);
     paintRect(grid, 3, 17, 9, 18, 15);
     paintRect(grid, 4, 13, 11, 13, 11);
     paintRect(grid, 4, 15, 13, 15, 13);
     paintEllipse(grid, 1, 7, 11, 1, 1);
+
     return grid;
 }
 
 function makeMoon() {
     const grid = blankGrid();
+
     paintEllipse(grid, 3, 12, 12, 8, 7);
     paintEllipse(grid, 4, 9, 15, 7, 6);
     paintEllipse(grid, 2, 7, 7, 1, 1);
     paintEllipse(grid, 2, 17, 6, 1, 1);
+
     return grid;
 }
 
@@ -495,24 +510,27 @@ const gridElement = $("#pixel-grid");
 const paletteList = $("#palette-list");
 const progressLabel = $("#progress-label");
 const progressBar = $("#progress-bar");
+const progressTrack = $(".progress-track");
 const toast = $("#toast");
 
 let currentArtwork = ARTWORKS[0];
 let targetGrid = currentArtwork.make();
 let coloredCells = new Map();
+
 let selectedColor = 1;
 let activeTool = "color";
 let galleryPage = 0;
 let galleryFilter = "all";
-let toastTimeout;
 
-const favorites = new Set(readJSON(FAVORITES_KEY, []));
-const savedProgress = readJSON(STORAGE_KEY, {});
+let toastTimeout;
 
 let isPainting = false;
 let activePointerId = null;
 let lastPaintedIndex = null;
 let lastDragPoint = null;
+
+// Tracks changes during a paint action.
+let hasPendingColorChanges = false;
 
 // --------------------------------------------------
 // SAVE AND LOAD
@@ -541,7 +559,7 @@ function loadSavedPixels(artwork) {
             Number.isInteger(entry[0]) &&
             Number.isInteger(entry[1]) &&
             entry[0] >= 0 &&
-            entry[0] < SIZE * SIZE &&
+            entry[0] < TOTAL_PIXELS &&
             PALETTE.some(color => color.id === entry[1])
         ) {
             result.set(entry[0], entry[1]);
@@ -551,17 +569,33 @@ function loadSavedPixels(artwork) {
     return result;
 }
 
+function findFirstUnfinishedColor() {
+    for (const color of PALETTE) {
+        const hasUnfinishedPixels = targetGrid.some(
+            (correctColor, index) =>
+                correctColor === color.id &&
+                coloredCells.get(index) !== correctColor
+        );
+
+        if (hasUnfinishedPixels) return color.id;
+    }
+
+    return null;
+}
+
 function loadArtwork(artwork) {
     stopPainting();
 
     currentArtwork = artwork;
     targetGrid = artwork.make();
     coloredCells = loadSavedPixels(artwork);
+
     selectedColor = findFirstUnfinishedColor() ?? 1;
     activeTool = "color";
 
     $("#puzzle-title").textContent = artwork.name;
     $("#puzzle-subtitle").textContent = artwork.subtitle;
+
     $("#completion-banner").hidden = true;
     $("#eraser-button").classList.remove("active-tool");
     $("#fill-button").classList.add("primary");
@@ -571,20 +605,6 @@ function loadArtwork(artwork) {
     renderGrid();
     updateProgress();
     updateCompletion();
-}
-
-function findFirstUnfinishedColor() {
-    for (const color of PALETTE) {
-        if (targetGrid.some(
-            (correctColor, index) =>
-                correctColor === color.id &&
-                coloredCells.get(index) !== correctColor
-        )) {
-            return color.id;
-        }
-    }
-
-    return null;
 }
 
 // --------------------------------------------------
@@ -598,8 +618,7 @@ function getGalleryItems() {
 }
 
 function renderGallery() {
-    gallery.innerHTML = "";
-
+    const fragment = document.createDocumentFragment();
     const items = getGalleryItems();
     const pageCount = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
 
@@ -611,30 +630,61 @@ function renderGallery() {
     );
 
     pageItems.forEach(artwork => {
-        const card = document.createElement("button");
-        card.type = "button";
+        const card = document.createElement("div");
         card.className =
             `art-card${artwork.id === currentArtwork.id ? " selected" : ""}`;
+
+        const selectButton = document.createElement("button");
+        selectButton.type = "button";
+        selectButton.className = "art-select";
+        selectButton.setAttribute(
+            "aria-label",
+            `Select ${artwork.name}`
+        );
+        selectButton.setAttribute(
+            "aria-pressed",
+            String(artwork.id === currentArtwork.id)
+        );
 
         const canvas = document.createElement("canvas");
         canvas.width = SIZE;
         canvas.height = SIZE;
+        canvas.setAttribute("aria-hidden", "true");
+
         drawPreview(canvas, artwork);
 
         const name = document.createElement("span");
         name.className = "art-name";
         name.textContent = artwork.name;
 
-        const favorite = document.createElement("span");
+        selectButton.append(canvas, name);
+
+        selectButton.addEventListener("click", () => {
+            loadArtwork(artwork);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "art-card-actions";
+
+        const favorite = document.createElement("button");
+        favorite.type = "button";
         favorite.className =
             `favorite-toggle${favorites.has(artwork.id) ? " is-favorite" : ""}`;
+
         favorite.textContent = favorites.has(artwork.id) ? "♥" : "♡";
-        favorite.setAttribute("role", "button");
-        favorite.setAttribute("aria-label", "Toggle favorite");
+        favorite.setAttribute(
+            "aria-label",
+            favorites.has(artwork.id)
+                ? `Remove ${artwork.name} from favorites`
+                : `Add ${artwork.name} to favorites`
+        );
+        favorite.setAttribute(
+            "aria-pressed",
+            String(favorites.has(artwork.id))
+        );
 
-        favorite.addEventListener("click", event => {
-            event.stopPropagation();
-
+        favorite.addEventListener("click", () => {
             if (favorites.has(artwork.id)) {
                 favorites.delete(artwork.id);
             } else {
@@ -645,15 +695,12 @@ function renderGallery() {
             renderGallery();
         });
 
-        card.append(canvas, name, favorite);
-
-        card.addEventListener("click", () => {
-            loadArtwork(artwork);
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-
-        gallery.append(card);
+        actions.append(favorite);
+        card.append(selectButton, actions);
+        fragment.append(card);
     });
+
+    gallery.replaceChildren(fragment);
 
     $("#page-count").textContent = `${galleryPage + 1} / ${pageCount}`;
     $("#prev-page").disabled = galleryPage === 0;
@@ -714,6 +761,7 @@ function showPreviousArtwork() {
         (currentIndex - 1 + ARTWORKS.length) % ARTWORKS.length;
 
     loadArtwork(ARTWORKS[previousIndex]);
+
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -721,21 +769,28 @@ function showPreviousArtwork() {
 // PALETTE
 // --------------------------------------------------
 
+function getRemainingCount(colorId) {
+    return targetGrid.reduce((total, correctColor, index) => {
+        return total + (
+            correctColor === colorId &&
+                coloredCells.get(index) !== correctColor ? 1 : 0
+        );
+    }, 0);
+}
+
 function renderPalette() {
-    paletteList.innerHTML = "";
+    const fragment = document.createDocumentFragment();
 
     PALETTE.forEach(color => {
-        const remaining = targetGrid.reduce((total, correctColor, index) => {
-            return total + (
-                correctColor === color.id &&
-                coloredCells.get(index) !== correctColor ? 1 : 0
-            );
-        }, 0);
-
         const button = document.createElement("button");
         button.type = "button";
         button.className =
             `palette-item${selectedColor === color.id && activeTool === "color" ? " active" : ""}`;
+
+        button.setAttribute(
+            "aria-pressed",
+            String(selectedColor === color.id && activeTool === "color")
+        );
 
         const number = document.createElement("span");
         number.className = "palette-number";
@@ -744,15 +799,17 @@ function renderPalette() {
         const swatch = document.createElement("span");
         swatch.className = "swatch";
         swatch.style.backgroundColor = color.color;
+        swatch.setAttribute("aria-hidden", "true");
 
         const details = document.createElement("span");
+
         const name = document.createElement("span");
         name.className = "palette-name";
         name.textContent = color.name;
 
         const count = document.createElement("span");
         count.className = "palette-count";
-        count.textContent = `${remaining} correct squares left`;
+        count.textContent = `${getRemainingCount(color.id)} correct squares left`;
 
         details.append(name, count);
         button.append(number, swatch, details);
@@ -767,8 +824,13 @@ function renderPalette() {
             renderPalette();
         });
 
-        paletteList.append(button);
+        fragment.append(button);
     });
+
+    paletteList.replaceChildren(fragment);
+
+    // Update the selected-color guide after changing colors.
+    updateSelectionGuide();
 }
 
 // --------------------------------------------------
@@ -776,14 +838,14 @@ function renderPalette() {
 // --------------------------------------------------
 
 function renderGrid() {
-    gridElement.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+
     gridElement.style.gridTemplateColumns =
         `repeat(${SIZE}, minmax(0, 1fr))`;
 
-    const fragment = document.createDocumentFragment();
-
     targetGrid.forEach((_, index) => {
         const pixel = document.createElement("button");
+
         pixel.type = "button";
         pixel.className = "pixel";
         pixel.dataset.index = index;
@@ -792,11 +854,14 @@ function renderGrid() {
         fragment.append(pixel);
     });
 
-    gridElement.append(fragment);
+    gridElement.replaceChildren(fragment);
+
+    updateSelectionGuide();
 }
 
 function updatePixelButton(index, suppliedButton = null) {
     const button = suppliedButton || gridElement.children[index];
+
     if (!button) return;
 
     const chosenColor = coloredCells.get(index);
@@ -809,12 +874,21 @@ function updatePixelButton(index, suppliedButton = null) {
         isColored && chosenColor === targetGrid[index]
     );
 
+    // Keep the selected-color guide updated for changed squares.
+    button.classList.toggle(
+        "color-muted",
+        activeTool === "color" &&
+        !isColored &&
+        targetGrid[index] !== selectedColor
+    );
+
     button.style.setProperty(
         "--pixel-bg",
         isColored && color ? color.color : "#f1f0ff"
     );
 
     button.textContent = isColored ? "" : targetGrid[index];
+
     button.setAttribute(
         "aria-label",
         isColored
@@ -823,8 +897,25 @@ function updatePixelButton(index, suppliedButton = null) {
     );
 }
 
+// Gray out unpainted squares that do not match the selected color.
+function updateSelectionGuide() {
+    if (!gridElement) return;
+
+    const showGuide = activeTool === "color";
+
+    Array.from(gridElement.children).forEach((pixel, index) => {
+        const isColored = coloredCells.has(index);
+        const isOtherColor = targetGrid[index] !== selectedColor;
+
+        pixel.classList.toggle(
+            "color-muted",
+            showGuide && !isColored && isOtherColor
+        );
+    });
+}
+
 function colorPixel(index) {
-    if (!Number.isInteger(index) || index < 0 || index >= targetGrid.length) {
+    if (!Number.isInteger(index) || index < 0 || index >= TOTAL_PIXELS) {
         return;
     }
 
@@ -855,9 +946,11 @@ function getPixelFromPoint(x, y) {
 
 function paintAtPoint(x, y) {
     const pixel = getPixelFromPoint(x, y);
+
     if (!pixel) return;
 
     const index = Number(pixel.dataset.index);
+
     if (index === lastPaintedIndex) return;
 
     lastPaintedIndex = index;
@@ -865,18 +958,20 @@ function paintAtPoint(x, y) {
 }
 
 function stopPainting() {
+    // Save and update the interface after a paint action ends.
+    flushColorChanges();
+
     isPainting = false;
     activePointerId = null;
     lastPaintedIndex = null;
     lastDragPoint = null;
 }
 
-gridElement.style.touchAction = "none";
-
 gridElement.addEventListener("pointerdown", event => {
     if (event.button !== undefined && event.button !== 0) return;
 
     const pixel = event.target.closest(".pixel");
+
     if (!pixel || !gridElement.contains(pixel)) return;
 
     event.preventDefault();
@@ -884,11 +979,16 @@ gridElement.addEventListener("pointerdown", event => {
     isPainting = true;
     activePointerId = event.pointerId;
     lastPaintedIndex = null;
-    lastDragPoint = { x: event.clientX, y: event.clientY };
+    lastDragPoint = {
+        x: event.clientX,
+        y: event.clientY
+    };
 
     try {
         gridElement.setPointerCapture(event.pointerId);
-    } catch {}
+    } catch {
+        // Pointer capture may not be available in every browser.
+    }
 
     paintAtPoint(event.clientX, event.clientY);
 });
@@ -898,7 +998,10 @@ gridElement.addEventListener("pointermove", event => {
 
     event.preventDefault();
 
-    const current = { x: event.clientX, y: event.clientY };
+    const current = {
+        x: event.clientX,
+        y: event.clientY
+    };
 
     if (lastDragPoint) {
         const dx = current.x - lastDragPoint.x;
@@ -921,19 +1024,40 @@ gridElement.addEventListener("pointermove", event => {
 });
 
 gridElement.addEventListener("pointerup", event => {
-    if (event.pointerId === activePointerId) stopPainting();
+    if (event.pointerId === activePointerId) {
+        stopPainting();
+    }
 });
 
 gridElement.addEventListener("pointercancel", stopPainting);
 gridElement.addEventListener("lostpointercapture", stopPainting);
+
 window.addEventListener("pointerup", stopPainting);
 window.addEventListener("blur", stopPainting);
+
+// Save pending changes if the page is hidden or closed.
+window.addEventListener("pagehide", flushColorChanges);
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        flushColorChanges();
+    }
+});
 
 // --------------------------------------------------
 // PROGRESS
 // --------------------------------------------------
 
 function afterColorChange() {
+    // Defer heavier work until the current paint action ends.
+    hasPendingColorChanges = true;
+}
+
+function flushColorChanges() {
+    if (!hasPendingColorChanges) return;
+
+    hasPendingColorChanges = false;
+
     saveProgress();
     updateProgress();
     renderPalette();
@@ -942,15 +1066,18 @@ function afterColorChange() {
 
 function updateProgress() {
     const colored = coloredCells.size;
-    const total = targetGrid.length;
+    const percentage = (colored / TOTAL_PIXELS) * 100;
 
-    progressLabel.textContent = `${colored} / ${total}`;
-    progressBar.style.width = `${(colored / total) * 100}%`;
+    progressLabel.textContent = `${colored} / ${TOTAL_PIXELS}`;
+    progressBar.style.width = `${percentage}%`;
+
+    progressTrack.setAttribute("aria-valuenow", colored);
 }
 
 function updateCompletion() {
     const complete = targetGrid.every(
-        (correctColor, index) => coloredCells.get(index) === correctColor
+        (correctColor, index) =>
+            coloredCells.get(index) === correctColor
     );
 
     $("#completion-banner").hidden = !complete;
@@ -961,7 +1088,7 @@ function updateCompletion() {
 }
 
 // --------------------------------------------------
-// TOOLS
+// TOAST
 // --------------------------------------------------
 
 function showToast(message) {
@@ -974,6 +1101,10 @@ function showToast(message) {
         toast.classList.remove("show");
     }, 2300);
 }
+
+// --------------------------------------------------
+// TOOLS
+// --------------------------------------------------
 
 function fillSelectedColor() {
     let changed = 0;
@@ -1037,7 +1168,12 @@ function toggleEraser() {
     );
 
     renderPalette();
-    showToast(activeTool === "eraser" ? "Eraser selected!" : "Coloring tool selected!");
+
+    showToast(
+        activeTool === "eraser"
+            ? "Eraser selected!"
+            : "Coloring tool selected!"
+    );
 }
 
 function showHint() {
@@ -1076,7 +1212,10 @@ function showHint() {
         });
 
         pixel.classList.remove("correct-flash");
+
+        // Restart the hint animation.
         void pixel.offsetWidth;
+
         pixel.classList.add("correct-flash");
     }
 
@@ -1084,13 +1223,15 @@ function showHint() {
 }
 
 // --------------------------------------------------
-// BUTTONS
+// BUTTON EVENTS
 // --------------------------------------------------
 
 $("#fill-button").addEventListener("click", () => {
     activeTool = "color";
+
     $("#eraser-button").classList.remove("active-tool");
     $("#fill-button").classList.add("primary");
+
     renderPalette();
     fillSelectedColor();
 });
@@ -1111,9 +1252,11 @@ $("#next-page").addEventListener("click", () => {
     changeGalleryPage(1);
 });
 
-// Previous picture button wraps around to the final artwork.
-
 $("#back-to-gallery").addEventListener("click", showPreviousArtwork);
+
+// --------------------------------------------------
+// GALLERY FILTERS
+// --------------------------------------------------
 
 document.querySelectorAll(".filter-tab").forEach(button => {
     button.addEventListener("click", () => {
@@ -1121,7 +1264,10 @@ document.querySelectorAll(".filter-tab").forEach(button => {
         galleryPage = 0;
 
         document.querySelectorAll(".filter-tab").forEach(tab => {
-            tab.classList.toggle("active", tab === button);
+            const isActive = tab === button;
+
+            tab.classList.toggle("active", isActive);
+            tab.setAttribute("aria-pressed", String(isActive));
         });
 
         renderGallery();
@@ -1147,8 +1293,10 @@ document.addEventListener("keydown", event => {
 
     if (event.key === "Escape" && activeTool === "eraser") {
         activeTool = "color";
+
         $("#eraser-button").classList.remove("active-tool");
         $("#fill-button").classList.add("primary");
+
         renderPalette();
     }
 });
